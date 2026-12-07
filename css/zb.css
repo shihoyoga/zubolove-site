@@ -96,6 +96,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 .pill{display:inline-block;border-radius:999px;background:var(--cream);color:var(--ink);padding:14px 30px 16px;box-shadow:0 10px 24px rgba(40,30,22,.2)}
 .pill small{display:block;font-family:'Josefin Sans';letter-spacing:.28em;font-size:11px;color:var(--blue3)}
 .pill b{display:block;font-family:'Josefin Sans';font-weight:400;font-size:clamp(26px,7vw,34px);letter-spacing:.02em;line-height:1.25;white-space:nowrap}
+.pill i{display:block;font-style:normal;font-size:12.5px;letter-spacing:.12em;margin-top:2px;color:var(--ink)}
 .pill b span{font-family:'Kiwi Maru';font-size:.5em;margin:0 2px}
 @media (min-width:860px){.sec{padding:110px 0}body{font-size:15.5px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
