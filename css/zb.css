@@ -218,6 +218,13 @@ section[id]{scroll-margin-top:64px}
 .gl li>span:last-child{font-family:'Kiwi Maru';font-size:14px;line-height:1.5}
 .gl small{display:block;font-family:'Zen Kaku Gothic New';font-size:11.5px;color:var(--mut)}
 .uname{font-size:clamp(40px,11vw,56px);letter-spacing:.14em;margin-top:10px}
+.use{display:grid;gap:12px;margin-top:22px}
+.use .u{display:flex;gap:16px;align-items:center;background:var(--paper);border-radius:26px 20px 28px 18px / 20px 28px 18px 26px;padding:14px 18px 14px 12px}
+.use .ui{width:66px;height:66px;flex:none;display:block;animation:bob 5s ease-in-out infinite}.use .u:nth-child(2n) .ui{animation-delay:-2.2s}
+.use .ui svg{width:100%!important;height:100%!important}
+.use b{display:flex;align-items:baseline;gap:10px;font-family:'Kiwi Maru';font-weight:500;font-size:15px}
+.use em{font-style:normal;font-family:'Josefin Sans';font-weight:400;letter-spacing:.18em;font-size:10.5px;color:var(--blue3)}
+.use p{margin:2px 0 0;font-size:13.5px;line-height:1.8}
 .prof{display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:center;margin-top:30px}
 .prof .photo{aspect-ratio:3/4}
 .cred{font-size:12.5px;line-height:1.9;color:var(--mut);margin-top:16px}
