@@ -58,7 +58,7 @@ h1{font-family:'Kanata','Kiwi Maru',sans-serif;font-weight:400;font-size:34px;le
 @keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.idle .moon svg,.spin .moon svg,.show .pop{animation:none}.card{transition:opacity .2s}}
 </style>
-</head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
 <main class="wrap idle" id="app">
