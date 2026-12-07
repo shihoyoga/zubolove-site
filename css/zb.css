@@ -170,9 +170,10 @@ footer img{height:34px;margin:0 auto 10px}
 .gift .tg{font-family:'Josefin Sans';letter-spacing:.22em;font-size:11px;color:#06A046}
 .gift h3{font-size:17px;margin:6px 0 8px}
 .close{position:relative;color:#fff;text-align:center;overflow:hidden;background:#3E2F25}
-.close .bg{position:relative;height:min(118vw,720px)}.close .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.close .sh{position:absolute;left:0;right:0;top:0;height:min(118vw,720px);background:linear-gradient(rgba(62,47,37,0) 55%,#3E2F25)}
-.close .in{position:relative;margin-top:-90px;padding:0 24px 90px}
+.close .bg{position:relative;max-width:900px;margin:0 auto}.close .bg img{width:100%;height:auto}
+.close .sh{display:none}
+.close .bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(rgba(62,47,37,0),#3E2F25)}
+.close .in{position:relative;margin-top:-60px;padding:0 24px 90px}
 .close h2{text-shadow:0 2px 14px rgba(30,20,12,.5)}
 .tl{list-style:none;padding:0;margin:24px 0 0;border-left:1.6px solid var(--blue2)}
 .tl li{position:relative;padding:0 0 18px 20px;line-height:1.8}
