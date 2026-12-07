@@ -186,6 +186,12 @@ section[id]{scroll-margin-top:64px}
 .over{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:22px;font-size:14px;line-height:1.8}
 .over dt{font-family:'Josefin Sans';letter-spacing:.16em;font-size:11.5px;color:var(--blue3);padding-top:3px}
 .over dd{margin:0}
+.soonbar{background:#F2E4D6;text-align:center;padding:26px 22px 22px;position:relative}
+.soonbar .tg,.card.soon .tg{font-family:'Josefin Sans';letter-spacing:.3em;font-size:11px;color:var(--blue3)}
+.soonbar p{margin:6px 0 0;font-size:14px;line-height:1.9}.soonbar b{font-family:'Kiwi Maru';font-weight:500;font-size:16px}
+.cd{font-family:'Kiwi Maru';font-size:13.5px;color:var(--brown);margin:10px 0 0}.cd b{font-family:'Josefin Sans';font-weight:400;font-size:22px;margin:0 2px}
+.card.soon{text-align:center;margin-top:26px}.card.soon .big{font-family:'Josefin Sans';font-weight:300;font-size:44px;margin:12px 0 6px;line-height:1.2}.card.soon .big span{font-family:'Kiwi Maru';font-size:16px}
+.btn.off{background:#B9AC9C;box-shadow:none;cursor:default}
 .gift{display:grid;grid-template-columns:40% 1fr;gap:16px;align-items:center;margin-top:30px;background:#fff;border-radius:28px;padding:20px;border:1.6px dashed #06C755}
 .gift .tg{font-family:'Josefin Sans';letter-spacing:.22em;font-size:11px;color:#06A046}
 .gift h3{font-size:17px;margin:6px 0 8px}
