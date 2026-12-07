@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日のずぼらみくじ ─ ZUBOLOVE</title>
+<meta name="description" content="ひくだけで、ちょっと肩の力がぬける。ずぼら部の「今日のずぼらみくじ」。">
+<meta property="og:title" content="今日のずぼらみくじ ─ ZUBOLOVE">
+<meta property="og:description" content="ひくだけで、ちょっと肩の力がぬける。ずぼら部の「今日のずぼらみくじ」。">
+<meta property="og:image" content="https://zubolove.jp/img/k_group.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Kiwi+Maru:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Kanata';src:url(../fonts/kanata.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#FBF8F1 url(../img/straw2.png);background-size:360px;color:#4A3B30;font-family:'Zen Kaku Gothic New',sans-serif;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+.wrap{max-width:440px;margin:0 auto;padding:28px 22px 48px;min-height:100svh;display:flex;flex-direction:column;align-items:center;position:relative}
+.logo{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo img{display:block;height:24px}.logo img.wm{height:52px}
+.en{font-family:'Josefin Sans',sans-serif;font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:#7FA6BA;margin:26px 0 0}
+h1{font-family:'Kanata','Kiwi Maru',sans-serif;font-weight:400;font-size:34px;letter-spacing:.06em;margin:10px 0 0;text-align:center}
+.lead{font-family:'Kiwi Maru',serif;font-size:14px;line-height:1.9;text-align:center;margin:12px 0 0;color:#6B5F4F}
+.stage{position:relative;width:100%;margin-top:22px;min-height:400px;display:grid;place-items:center}
+.stage>.draw,.stage>.card{grid-area:1/1}
+/* draw screen */
+.draw{display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .4s}
+.moon{width:180px;height:180px;cursor:pointer;border:0;background:none;padding:0;filter:drop-shadow(0 12px 22px rgba(74,59,48,.18))}
+.moon svg{width:100%;height:100%;display:block;overflow:visible}
+.moon:focus-visible{outline:2px dashed #7FA6BA;outline-offset:8px;border-radius:50%}
+.idle .moon svg{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.spin .moon svg{animation:spin 1.6s cubic-bezier(.5,0,.3,1)}
+@keyframes spin{0%{transform:rotate(0) scale(1)}60%{transform:rotate(620deg) scale(.86)}100%{transform:rotate(720deg) scale(1)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 34px;border-radius:999px;border:0;background:#4A3B30;color:#FBF8F1;font-family:'Kiwi Maru',serif;font-size:16px;letter-spacing:.08em;cursor:pointer;text-decoration:none;box-shadow:0 8px 18px rgba(74,59,48,.18)}
+.btn.lt{background:#FBF8F1;color:#4A3B30;border:1.5px solid #4A3B30;box-shadow:none}
+.btn.line{background:#06C755;color:#fff}
+.hint{font-size:12px;color:#8B7B6D;margin:0;letter-spacing:.06em}
+/* result card */
+.card{position:relative;align-self:start;width:100%;background:#FFFDF8;border:2px solid #4A3B30;border-radius:34px 28px 38px 24px / 28px 38px 24px 34px;padding:30px 26px 26px;text-align:center;opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1.2)}
+.show .card{opacity:1;transform:none;pointer-events:auto}
+.show .draw{opacity:0;pointer-events:none}
+.rank{display:inline-block;font-family:'Kanata','Kiwi Maru',sans-serif;font-size:30px;letter-spacing:.08em;padding:4px 18px;background:linear-gradient(transparent 55%,#CFE1EA 55%)}
+.rk-en{display:block;font-family:'Josefin Sans',sans-serif;font-weight:400;letter-spacing:.24em;font-size:11px;color:#7FA6BA;margin-bottom:6px}
+.msg{font-family:'Kiwi Maru',serif;font-size:21px;line-height:1.85;margin:18px 0 0;letter-spacing:.03em}
+.sub{font-size:13.5px;line-height:1.9;color:#6B5F4F;margin:12px 0 0}
+.lucky{margin:20px 0 0;padding:14px 0 0;border-top:1.5px dashed #CFC2AE;display:grid;gap:6px;font-size:13.5px;text-align:left}
+.lucky div{display:grid;grid-template-columns:7.2em 1fr;gap:8px;align-items:baseline}
+.lucky span{font-family:'Josefin Sans',sans-serif;letter-spacing:.16em;font-size:11px;color:#7FA6BA}
+.date{font-family:'Josefin Sans',sans-serif;letter-spacing:.2em;font-size:11px;color:#A99878;margin:16px 0 0}
+.acts{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
+.foot{margin-top:auto;padding-top:34px;text-align:center;font-size:12px;line-height:1.9;color:#8B7B6D}
+.foot a{color:#4A3B30}
+.sym{position:absolute;pointer-events:none;opacity:.85}
+.sym svg{width:100%;height:auto;display:block;overflow:visible}
+.pop{position:absolute;pointer-events:none;width:22px;height:22px;left:50%;top:50%;opacity:0}
+.show .pop{animation:pop 1s ease-out forwards}
+@keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.idle .moon svg,.spin .moon svg,.show .pop{animation:none}.card{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+<main class="wrap idle" id="app">
+  <span class="sym" style="right:18px;top:150px;width:30px;rotate:12deg"><svg viewBox="0 0 100 100"><g filter="url(#wob)" stroke="#9C8A72" stroke-width="5" fill="none" stroke-linecap="round"><path d="M50 10 Q53 50 50 90"/><path d="M15.2 30 Q50 47 84.8 70"/><path d="M15.2 70 Q50 53 84.8 30"/></g></svg></span>
+  <span class="sym" style="left:14px;top:260px;width:26px;rotate:-10deg"><svg viewBox="0 0 100 100"><path filter="url(#wob)" d="M50 6 Q54 44 94 50 Q54 56 50 94 Q46 56 6 50 Q46 44 50 6Z" fill="none" stroke="#9C8A72" stroke-width="5" stroke-linejoin="round"/></svg></span>
+  <div class="logo"><a href="../"><img src="../img/logo-zubolove.png" alt="ZUBOLOVE ずぼら部"></a><img class="wm" src="../img/logo-woman.png" alt=""></div>
+  <p class="en">zubolove omikuji</p>
+  <h1>今日のずぼらみくじ</h1>
+  <p class="lead">がんばりすぎてない？<br>お月さまをタップして、今日のひとことを。</p>
+
+  <div class="stage">
+    <div class="draw">
+      <button class="moon" id="moon" type="button" aria-label="みくじをひく">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wob)">
+          <circle cx="50" cy="50" r="40" fill="#5B4232"/>
+          <path d="M50 10 A40 40 0 0 1 50 90 A16 40 0 0 0 50 10Z" fill="#FFF6E4"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#4A3B30" stroke-width="2.4"/>
+          <circle cx="63" cy="36" r="4" fill="#EADFC8"/><circle cx="70" cy="60" r="2.6" fill="#EADFC8"/>
+        </g></svg>
+      </button>
+      <button class="btn" id="go" type="button">みくじをひく 🔮</button>
+      <p class="hint">※ 何回ひいてもOK。ずぼらやからね。</p>
+    </div>
+
+    <section class="card" id="card" aria-live="polite">
+      <span class="rk-en" id="rkEn">today's fortune</span>
+      <span class="rank" id="rank"></span>
+      <p class="msg" id="msg"></p>
+      <p class="sub" id="sub"></p>
+      <div class="lucky">
+        <div><span>LUCKY ITEM</span><b id="item" style="font-weight:500"></b></div>
+        <div><span>ZUBORA TIPS</span><b id="tip" style="font-weight:500"></b></div>
+      </div>
+      <p class="date" id="date"></p>
+      <div class="acts">
+        <button class="btn lt" id="again" type="button">もう1回ひく 🌙</button>
+        <a class="btn" href="../join/">ずぼら部をのぞいてみる</a>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">ゆるゆる、ずぼらでもいいんやで〜。<br>© ZUBOLOVE ／ <a href="https://lin.ee/668ryLr" target="_blank" rel="noopener">公式LINE</a></p>
+</main>
+
+<script>
+const RANK=[["大ずぼ吉","daizubo-kichi"],["中ずぼ吉","chuzubo-kichi"],["小ずぼ吉","shozubo-kichi"],["ゆる吉","yuru-kichi"],["まったり吉","mattari-kichi"],["満月吉","full moon"],["新月吉","new moon"]];
+const MSG=[
+["今日はがんばらなくて100点💯","起きて、ここまで来ただけで、もう十分えらい。"],
+["お白湯でも飲も〜☕","まずはあったかいものを一杯。話はそれからや。"],
+["洗濯物は、明日のわたしにまかせよ🧺","明日のわたし、いつもありがとう。"],
+["ゆるゆる、ずぼらでもいいんやで〜","ちゃんとしてなくても、あなたはあなた。"],
+["今日は「やらないこと」をひとつ決めよ✂️","足すより、削ぎ落とす日。余白がしあわせを連れてくる。"],
+["5分だけ、目をとじてみて🌙","スマホは裏返して。心の声、聴こえたかな？"],
+["ごはんは、おにぎりで優勝🍙","手づくりじゃなくてもOK。食べたら勝ち。"],
+["「まあ、ええか」が今日の合言葉","ゆるめた分だけ、ちゃんと満ちていくよ。"],
+["深呼吸、3回どうぞ🌿","吸って〜、吐いて〜。はい、今日もいい感じ。"],
+["今日のあなた、だいぶいい感じやで✨","鏡のなかの自分に、ひとこと褒めてあげて。"],
+["お布団に入るのを、早めてみよ🛏","寝るのも立派なセルフケア。"],
+["好きな飲みものを、好きなカップで☕","それだけで、ちょっと特別な一日に。"],
+["予定を1個、ゆるめてもいい日📅","ドタキャンじゃなくて、わたしを大事にする選択。"],
+["ノートに1行だけ書いてみよ✍️","「今日のわたし、どんな気分？」それだけでOK。"],
+["空を見上げてみて☁️","月、出てるかな？見えなくても、ちゃんとそこにおるよ。"],
+["今日は「ちょうどいい」を選ぼう","完璧より、ちょうどいい。それが続くコツ。"],
+["がんばった自分に、ごほうびおやつ🍪","カロリーは、気にせんとこ。"],
+["SNSは、ちょっとお休みしよ📵","誰かの正解より、わたしの気持ち。"],
+["窓をあけて、空気を入れかえよ🪟","部屋も、心も、すーっと軽くなる。"],
+["ありがとうを、ひとつ伝えてみて💌","まずは自分に「ありがとう」でもOK。"],
+["今日は、ゆっくり歩く日🐢","急がんでも、ちゃんとたどり着くから。"],
+["散らかった部屋も、生きてる証🏠","片づけは、気が向いたときで大丈夫。"],
+["「わたし、どうしたい？」って聴いてみて","答えが出なくても、聴こうとしただけで100点。"],
+["お風呂にゆっくり浸かろ🛁","今日の疲れは、お湯にとかしちゃお。"],
+["お気に入りの曲を1曲だけ🎧","それだけで、気分がふわっと上向くよ。"],
+["今日は「NO」と言ってもいい日🙅‍♀️","断ることも、やさしさのひとつ。"],
+["ちょっとだけ、カラダを伸ばそ🧘🏻‍♀️","背伸びして、ふぅ〜。カラダの声も聴いてあげて。"],
+["小さな「好き」を見つける日🌼","道ばたの花でも、パンの匂いでも。"],
+["今日はもう、店じまいでええよ🌙","おつかれさま。また明日、ゆるっといこ。"],
+["あなたのペースが、正解やで","比べなくて大丈夫。月だって、毎日ちがう形やもん。"]
+];
+const ITEM=["お白湯","ふわふわの靴下","チャイ","お気に入りのマグカップ","はちみつ","ノートとペン","みかん","ブランケット","アロマ","おにぎり","ハーブティー","季節のくだもの","月の写真","まあるいクッション","ゆるい部屋着"];
+const TIP=["家事は「6割できたら上出来」","晩ごはんは、ワンプレートで","返信は、明日でも大丈夫","やることリストは3つまで","スマホは寝る30分前におやすみ","迷ったら、ラクなほうを選ぶ","「できたこと」を数えて寝る","朝いちばんに、白湯を一杯","5分だけ片づけたら、もう休憩","人に頼るのも、立派なスキル"];
+const $=id=>document.getElementById(id),app=$("app");
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let last=-1;
+function draw(){
+  if(app.classList.contains("spin"))return;
+  app.classList.remove("show","idle");void app.offsetWidth;app.classList.add("spin");
+  let i;do{i=Math.floor(Math.random()*MSG.length)}while(i===last&&MSG.length>1);last=i;
+  const r=pick(RANK),d=new Date();
+  $("rank").textContent=r[0];$("rkEn").textContent="today's fortune ─ "+r[1];
+  $("msg").textContent=MSG[i][0];$("sub").textContent=MSG[i][1];
+  $("item").textContent=pick(ITEM);$("tip").textContent=pick(TIP);
+  $("date").textContent=d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate();
+  const wait=matchMedia("(prefers-reduced-motion: reduce)").matches?100:1500;
+  setTimeout(()=>{app.classList.remove("spin");sparkle();app.classList.add("show");$("again").focus({preventScroll:true})},wait);
+}
+function sparkle(){
+  document.querySelectorAll(".pop").forEach(e=>e.remove());
+  const st=document.querySelector(".stage");
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2,R=150+Math.random()*40,s=document.createElement("span");s.className="pop";
+    s.style.cssText=`--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px;--r:${Math.random()*180}deg;animation-delay:${Math.random()*.15}s`;
+    s.innerHTML=k%2?'<svg viewBox="0 0 100 100"><path d="M50 6 Q54 44 94 50 Q54 56 50 94 Q46 56 6 50 Q46 44 50 6Z" fill="#CFE1EA" stroke="#7FA6BA" stroke-width="5"/></svg>':'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="#E7D9BE"/></svg>';
+    st.appendChild(s)}
+}
+$("moon").onclick=draw;$("go").onclick=draw;$("again").onclick=draw;
+</script>
+</body>
+</html>
