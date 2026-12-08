@@ -127,6 +127,12 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.wane{text-align:center;margin:26px 0 8px}
+.wane .wm{display:flex;justify-content:center;gap:9px;margin-bottom:14px}.wane .wm span{width:22px;display:block}
+.wane .we{font-family:'Josefin Sans';font-weight:300;letter-spacing:.2em;font-size:13px;color:var(--blue3)}
+.wane p{font-family:'Kanata','Kiwi Maru';font-size:16.5px;line-height:2.1;margin:12px 0 6px}
+.wane .wy{font-family:'Josefin Sans';font-style:italic;font-weight:300;font-size:13px;color:var(--mut);letter-spacing:.06em}
+.cmapw{margin:30px auto 10px;max-width:440px}
 .cyc{position:relative;width:min(100%,400px);aspect-ratio:100/125;margin:24px auto 0}
 .cyc>svg{position:absolute;inset:0;width:100%;height:100%}
 .cyc .nd{position:absolute;width:110px;margin-left:-55px;text-align:center;line-height:1.35;display:flex;flex-direction:column;align-items:center}.cyc .nd.up{flex-direction:column-reverse;transform:translateY(-100%)}.cyc .nd.up .ci{margin:4px auto 0}
