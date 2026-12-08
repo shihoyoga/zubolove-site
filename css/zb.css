@@ -133,9 +133,9 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 .z24 .zh{font-family:'Kanata','Kiwi Maru';font-size:22px;letter-spacing:.06em;margin-top:2px}
 .z24 p{font-family:'Kanata','Kiwi Maru';font-size:15px;line-height:2;margin:12px 0 8px}
 .z24 .zs{font-size:12px;color:var(--mut)}
-.jsw{margin-top:22px!important;align-items:flex-start}.jsw .jp{flex:0 0 86%;scroll-snap-align:center;background:var(--paper);border-radius:26px;padding:18px 16px;box-shadow:0 4px 14px rgba(72,70,62,.06);box-sizing:border-box}
-.jsw .cmapw{margin:14px auto 0}.jsw .jl .mlist{margin-top:0;border-top:0}.jsw .jl .mlist li{padding:8px 0;grid-template-columns:46px 1fr;line-height:1.55;font-size:14px}.jsw .jl .mlist li span small{font-size:12px}
-.jt{text-align:center;padding-bottom:12px;border-bottom:1.5px dashed #CFC2AE;font-family:'Josefin Sans';letter-spacing:.2em;font-size:11px;color:var(--blue3)}.jt span{display:block;font-family:'Kanata','Kiwi Maru';letter-spacing:.06em;font-size:16px;color:var(--ink);margin-top:2px}
+.jsw{margin-top:22px!important;align-items:flex-start}.jsw .jp{flex:0 0 86%;scroll-snap-align:center;display:flex;flex-direction:column}.jsw .jc{flex:1;background:var(--paper);border-radius:26px;padding:18px 16px;box-shadow:0 4px 14px rgba(72,70,62,.06);box-sizing:border-box}
+.jsw .cmapw{margin:0 auto}.jsw .jl .mlist{margin-top:-6px;border-top:0}.jsw .jl .mlist li:last-child{border-bottom:0}.jsw .jl .mlist li{padding:8px 0;grid-template-columns:46px 1fr;line-height:1.55;font-size:14px}.jsw .jl .mlist li span small{font-size:12px}
+.jt{text-align:center;padding-bottom:12px;font-family:'Josefin Sans';letter-spacing:.2em;font-size:11px;color:var(--blue3)}.jt span{display:block;font-family:'Kanata','Kiwi Maru';letter-spacing:.06em;font-size:16px;color:var(--ink);margin-top:2px}
 @media(min-width:900px){.jsw{align-items:stretch;display:grid!important;grid-template-columns:1fr 1fr;gap:18px;overflow:visible;margin:22px 0 0!important;padding:0 0 6px!important}.jsw .jp{flex:none}.jh{display:none}}
 .wane{text-align:center;margin:26px 0 8px}
 .wane .wm{display:flex;justify-content:center;gap:9px;margin-bottom:14px}.wane .wm span{width:22px;display:block}
