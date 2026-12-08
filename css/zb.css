@@ -127,6 +127,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.nara .mo-list.nl{text-align:left;margin:12px 0 10px!important}
 .mo-list{margin-top:14px!important;gap:8px!important}.mo-list li{font-size:13.5px!important;padding:10px 12px 10px 46px!important;line-height:1.75!important}.mo-list li::before{top:9px!important;width:24px!important;height:24px!important;left:12px!important}.mo-list b{font-weight:500;background:linear-gradient(transparent 60%,rgba(169,195,207,.6) 60%)}
 .mtrack{padding-top:6px;margin-top:10px}.mtrack>.mcard{flex:0 0 min(80%,300px);margin-top:44px;position:relative;padding-top:38px;display:flex;flex-direction:column}
 .mtrack>.mcard::before{content:"";position:absolute;top:-14px;left:-9px;right:-9px;border-top:1.6px dashed #9C8A72}
