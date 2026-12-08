@@ -127,6 +127,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.g3 img{object-position:50% 80%}
 .prof10 .photo img{object-position:var(--op)}
 @media(min-width:600px){.prof10 figure:last-child:nth-child(3n+1){grid-column:2}}
 .deco{float:right;width:38%;max-width:220px;margin:6px 8px 10px 16px;rotate:3deg}.deco img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:0 8px 20px rgba(72,70,62,.14)}.deco figcaption{text-align:center;font-family:'Kanata','Kiwi Maru';font-size:13px;margin-top:6px;color:var(--mut)}
