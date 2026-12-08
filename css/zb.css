@@ -88,7 +88,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 .ft .flogo{height:30px;margin:14px auto 4px}
 .ft .tag{font-family:'Josefin Sans';font-weight:300;letter-spacing:.3em;font-size:11px;color:var(--blue3)}
 .ft .mg{max-width:520px;margin:26px auto 0;text-align:left}
-.ft .lnk{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:10px 26px;border-radius:999px;background:#5E9B78;color:#fff;font-family:'Kanata','Kiwi Maru';text-decoration:none;font-size:14px}
+.ft .lnk{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:10px 26px;border-radius:999px;background:#7D9882;color:#fff;font-family:'Kanata','Kiwi Maru';text-decoration:none;font-size:14px}
 .ft .cp{margin-top:22px;font-size:11px;color:var(--mut);letter-spacing:.08em}
 .ft .s1,.ft .s2{position:absolute;width:26px;opacity:.85}
 .ft .s1{left:12%;top:40px}.ft .s2{right:14%;top:90px;width:18px}
@@ -194,11 +194,11 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 .sc27 .m{display:grid!important;grid-template-columns:20px 1fr;align-items:center;column-gap:4px;text-align:left;font-family:'Kanata','Kiwi Maru'!important}.sc27 .m .mo{grid-row:span 2;width:20px;display:block}.sc27 .m b{font-weight:400;font-size:14px;line-height:1.2}.sc27 .m em{font-style:normal;font-size:9.5px;color:var(--mut);line-height:1.2;font-family:'Zen Kaku Gothic New'}
 .sc27 .sn{margin:10px 2px 0;font-size:10.5px;line-height:1.8;color:var(--mut);text-align:center}
 @media(min-width:900px){.sc27{margin:22px auto 26px;max-width:560px;padding:20px 22px}}
-.lperk{margin:34px auto 0;max-width:460px;background:#fff;border-radius:28px;padding:24px 18px 26px;border:1.6px dashed #5E9B78;text-align:center}
-.lperk .lab .en{color:#4F8A68}.lperk h3{font-size:18px;margin:10px 0 0}
+.lperk{margin:34px auto 0;max-width:460px;background:#fff;border-radius:28px;padding:24px 18px 26px;border:1.6px dashed #7D9882;text-align:center}
+.lperk .lab .en{color:#6B8571}.lperk h3{font-size:18px;margin:10px 0 0}
 .lpg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .lpc{background:#F4F8F2;border-radius:20px;padding:14px 10px 16px;display:flex;flex-direction:column;align-items:center}
-.lpc .no{font-family:'Josefin Sans';letter-spacing:.16em;font-size:10px;color:#4F8A68}
+.lpc .no{font-family:'Josefin Sans';letter-spacing:.16em;font-size:10px;color:#6B8571}
 .lpc .lpv{position:relative;height:150px;width:100%;display:grid;place-items:center;margin:8px 0 6px}
 .lpc.g img{width:96px;border-radius:4px;rotate:-5deg;box-shadow:0 8px 16px rgba(60,48,38,.2)}
 .lpc .rb{position:absolute;right:6px;top:4px;width:46px;rotate:14deg}
@@ -421,8 +421,8 @@ section[id]{scroll-margin-top:64px}
 .cd{font-family:'Kanata','Kiwi Maru';font-size:13.5px;color:var(--brown);margin:10px 0 0}.cd b{font-family:'Josefin Sans';font-weight:400;font-size:22px;margin:0 2px}
 .card.soon{text-align:center;margin-top:26px}.card.soon .big{font-family:'Josefin Sans';font-weight:300;font-size:44px;margin:12px 0 6px;line-height:1.2}.card.soon .big span{font-family:'Kanata','Kiwi Maru';font-size:16px}
 .btn.off{background:#B9AC9C;box-shadow:none;cursor:default}
-.gift{display:grid;grid-template-columns:40% 1fr;gap:16px;align-items:center;margin-top:30px;background:#fff;border-radius:28px;padding:20px;border:1.6px dashed #5E9B78}
-.gift .tg{font-family:'Josefin Sans';letter-spacing:.22em;font-size:11px;color:#4F8A68}
+.gift{display:grid;grid-template-columns:40% 1fr;gap:16px;align-items:center;margin-top:30px;background:#fff;border-radius:28px;padding:20px;border:1.6px dashed #7D9882}
+.gift .tg{font-family:'Josefin Sans';letter-spacing:.22em;font-size:11px;color:#6B8571}
 .gift h3{font-size:17px;margin:6px 0 8px}
 .close{position:relative;color:#fff;text-align:center;overflow:hidden;background:#3E2F25}
 .close .bg{position:relative;max-width:900px;margin:0 auto}.close .bg img{width:100%;height:auto}
