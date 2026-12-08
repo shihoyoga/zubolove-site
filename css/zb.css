@@ -127,6 +127,19 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.cyc{position:relative;width:min(100%,400px);aspect-ratio:100/125;margin:24px auto 0}
+.cyc>svg{position:absolute;inset:0;width:100%;height:100%}
+.cyc .nd{position:absolute;width:110px;margin-left:-55px;text-align:center;line-height:1.35;display:flex;flex-direction:column;align-items:center}.cyc .nd.up{flex-direction:column-reverse;transform:translateY(-100%)}.cyc .nd.up .ci{margin:4px auto 0}
+.cyc .nd .ci{display:block;width:54px;height:54px;margin:0 auto 4px;animation:bob 5s ease-in-out infinite}.cyc .nd:nth-of-type(2n) .ci{animation-delay:-2.3s}
+.cyc .nd .ci svg{width:100%!important;height:100%!important}
+.cyc .nd b{display:block;font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:17px}
+.cyc .nd em{display:block;font-style:normal;font-family:'Josefin Sans';letter-spacing:.16em;font-size:9.5px;color:var(--blue3)}
+.cyc .nd small{display:block;font-size:11px;color:var(--mut);margin-top:1px}.cyc .nd .tx{background:rgba(251,248,241,.92);border-radius:12px;padding:2px 8px}
+.cyc .ct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;line-height:1.5}
+.cyc .ct em{display:block;font-style:normal;font-family:'Josefin Sans';letter-spacing:.2em;font-size:10px;color:var(--blue3)}
+.cyc .ct b{display:block;font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:19px;margin:4px 0}
+.cyc .ct small{font-size:11.5px;color:var(--mut)}
+.cycnote{text-align:center;font-size:13px;margin:18px 0 0}
 @media(min-width:900px){.wrap{zoom:1.32}.ft{zoom:1.2}.hero .in{zoom:1.22}.sticky{zoom:1.15}}
 .hero{position:relative;color:#fff;overflow-x:clip;background:#3E2F25 url(/img/straw_dark.png);background-size:360px;z-index:2}
 .hero::after,.soonbar::after,.close::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:22px;background:#3E2F25;-webkit-mask:var(--wv) repeat-x;mask:var(--wv) repeat-x;-webkit-mask-size:320px 22px;mask-size:320px 22px;rotate:180deg;animation:wave 20s linear infinite reverse}
