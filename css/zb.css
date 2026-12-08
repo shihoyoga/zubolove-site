@@ -127,6 +127,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.check li{font-family:'Kiwi Maru'}
 .lchat{position:relative;margin:40px auto 0;max-width:420px;text-align:center}
 .lq{margin:0;font-family:'Kanata','Kiwi Maru';font-size:22px;line-height:1.6;rotate:-2deg}.lq span:last-child{font-size:25px}
 .lu{display:block;width:200px;height:14px;margin:2px auto 0}
