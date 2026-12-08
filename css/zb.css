@@ -127,6 +127,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.scr .rmenu{display:block;width:100%;border-top:1.2px solid #4A3B30}.scr .kb{margin-bottom:8px}
 .nara .mo-list.nl{text-align:left;margin:12px 0 10px!important}
 .mo-list{margin-top:14px!important;gap:8px!important}.mo-list li{font-size:13.5px!important;padding:10px 12px 10px 46px!important;line-height:1.75!important}.mo-list li::before{top:9px!important;width:24px!important;height:24px!important;left:12px!important}.mo-list b{font-weight:500;background:linear-gradient(transparent 60%,rgba(169,195,207,.6) 60%)}
 .mtrack{padding-top:6px;margin-top:10px}.mtrack>.mcard{flex:0 0 min(80%,300px);margin-top:44px;position:relative;padding-top:38px;display:flex;flex-direction:column}
@@ -155,7 +156,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 .tag{position:absolute;z-index:2;font-family:'Kanata','Kiwi Maru';font-size:12.5px;line-height:1.45;background:#FBF3DF;border:1.4px solid #4A3B30;padding:6px 10px;border-radius:12px 10px 14px 8px;box-shadow:2px 3px 0 rgba(74,59,48,.15);white-space:nowrap}
 .tag::after{content:"";position:absolute;width:30px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M2 3 C10 4 18 9 24 17 M17 16 L24.5 17.5 L24 10' fill='none' stroke='%234A3B30' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}
 .t1{right:-30px;top:168px;rotate:6deg}.t1::after{left:-26px;bottom:-12px;transform:scaleX(-1)}
-.t2{left:-30px;top:272px;rotate:-6deg}.t2::after{right:-26px;bottom:-14px}
+.t2{left:-26px;top:auto;bottom:-34px;rotate:-6deg}.t2::after{right:-28px;top:-16px;transform:scaleY(-1)}
 @media(max-width:400px){.t1{right:-18px}.t2{left:-18px}}
 .lbtn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:14px 26px;background:#7D9882;color:#fff;text-decoration:none;font-family:'Kanata','Kiwi Maru';font-size:16px;letter-spacing:.06em;border:2px solid #4A3B30;border-radius:30px 24px 32px 22px / 24px 32px 22px 30px;box-shadow:4px 5px 0 #4A3B30;rotate:-1.5deg;transition:.2s}
 .lbtn:hover{translate:2px 3px;box-shadow:2px 2px 0 #4A3B30}.lbtn i{font-style:normal;font-size:18px}
