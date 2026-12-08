@@ -87,4 +87,21 @@ document.getElementById('pick').onclick=()=>{let i;do{i=Math.floor(Math.random()
 rc.classList.remove('on');void rc.offsetWidth;
 rc.innerHTML=`<article class="vc"><div class="ct"><span class="fc">${F[v.f]}</span><div><span class="ten">${esc(v.en)}</span><span class="tjp">${esc(v.jp)}</span></div></div>${v.b?`<div class="bf"><span class="bt">BEFORE</span>「${esc(v.b)}」</div>`:''}<p class="q">${v.b?'<span class="bt">AFTER</span>':''}「${esc(v.q)}」</p></article>`;
 rc.classList.add('on');document.getElementById('pick').textContent='もう1回ひく 🌙'};
-</script></body></html>
+</script><!--zbread--><script>(()=>{const K='zbread',T='zbtot',P=location.pathname.replace(/index\.html$/,'');
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let R=ld(K),TT=ld(T);
+const ta=[...document.querySelectorAll('#menu .mg:not(.pg) a')].filter(a=>{const h=a.getAttribute('href')||'';const id=h.split('#')[1];return h.startsWith('#')&&id&&id!=='top'&&document.getElementById(id)});
+const ids=ta.map(a=>a.getAttribute('href').slice(1));
+const whole=!ids.length;TT[P]=whole?1:ids.length;sv(T,TT);
+const cnt=p=>Object.keys(R).filter(k=>k.startsWith(p+'#')).length;
+const ui=()=>{ta.forEach(a=>a.classList.toggle('rd',!!R[P+a.getAttribute('href')]));
+ document.querySelectorAll('[data-pg]').forEach(a=>{const p=a.dataset.pg,t=TT[p],c=cnt(p),st=!t||!c?0:(c>=t?2:1);a.dataset.st=st;a.style.setProperty('--p',(t&&c?Math.round(c/t*100):0)+'%');const l=a.querySelector('.st');if(l)l.textContent=st==2?'よんだ！':st==1?c+' / '+t:'まだ'});
+ document.querySelectorAll('#menu .mg.pg a').forEach(a=>{const p=a.getAttribute('href');if(!p||!p.startsWith('/'))return;const t=TT[p],c=cnt(p);a.dataset.st=!t||!c?0:(c>=t?2:1)});
+ const c=cnt(P),t=TT[P],b=document.querySelector('.mbtn');if(b&&!whole)b.dataset.prg=c+'/'+t;const mc=document.querySelector('.mcur');if(mc&&!whole){let x=mc.querySelector('.rprg');if(!x){x=document.createElement('span');x.className='rprg';mc.appendChild(x)}x.textContent='よんだ '+c+' / '+t+(c>=t?' 🌕':'')}};
+const toast=m=>{const d=document.createElement('div');d.className='rtoast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.classList.add('on'),30);setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),600)},2600)};
+const mark=k=>{if(R[P+'#'+k])return;const before=cnt(P);R[P+'#'+k]=1;sv(K,R);ui();if(before<TT[P]&&cnt(P)>=TT[P])toast('このページ、ぜんぶ読めたね🌕')};
+let tk=0;const chk=()=>{tk=0;if(whole){const h=document.documentElement.scrollHeight-innerHeight;if(h<=0||scrollY/h>.85)mark('all');return}ids.forEach(id=>{if(R[P+'#'+id])return;const r=document.getElementById(id).getBoundingClientRect();if(r.bottom>0&&r.bottom<=innerHeight)mark(id)})};
+addEventListener('scroll',()=>{if(!tk)tk=setTimeout(chk,250)},{passive:true});
+const rs=document.querySelector('.rreset');if(rs)rs.onclick=()=>{if(confirm('よんだ記録をリセットする？')){R={};sv(K,R);ui()}};
+ui();setTimeout(chk,800)})()</script><!--/zbread-->
+</body></html>
