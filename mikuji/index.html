@@ -33,6 +33,7 @@ h1{font-family:'Kanata','Kiwi Maru',sans-serif;font-weight:400;font-size:34px;le
 .spin .moon svg{animation:spin 1.6s cubic-bezier(.5,0,.3,1)}
 @keyframes spin{0%{transform:rotate(0) scale(1)}60%{transform:rotate(620deg) scale(.86)}100%{transform:rotate(720deg) scale(1)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 34px;border-radius:999px;border:0;background:#4A3B30;color:#FBF8F1;font-family:'Kiwi Maru',serif;font-size:16px;letter-spacing:.08em;cursor:pointer;text-decoration:none;box-shadow:0 8px 18px rgba(74,59,48,.18)}
+.btn.line{background:#5E9B78;color:#fff}.trial{margin:18px 0 4px;padding:14px 12px;border:1.5px dashed #5E9B78;border-radius:18px;background:#F4F8F2;font-size:13px;line-height:1.9;color:#4A3B30}.trial b{display:block;font-family:"Kanata","Kiwi Maru",serif;font-weight:400;font-size:15.5px;margin-bottom:4px}.trial span{display:block}.used .draw .btn,.used #moon{pointer-events:none;opacity:.5}
 .btn.lt{background:#FBF8F1;color:#4A3B30;border:1.5px solid #4A3B30;box-shadow:none}
 .btn.line{background:#5E9B78;color:#fff}
 .hint{font-size:12px;color:#8B7B6D;margin:0;letter-spacing:.06em}
@@ -80,7 +81,7 @@ h1{font-family:'Kanata','Kiwi Maru',sans-serif;font-weight:400;font-size:34px;le
         </g></svg>
       </button>
       <button class="btn" id="go" type="button">みくじをひく 🔮</button>
-      <p class="hint">※ 何回ひいてもOK。ずぼらやからね。</p>
+      <p class="hint">※ ここでは、お試しで1回ひけるよ。<br>毎日ひくなら、公式LINEで🔮</p>
     </div>
 
     <section class="card" id="card" aria-live="polite">
@@ -93,9 +94,10 @@ h1{font-family:'Kanata','Kiwi Maru',sans-serif;font-weight:400;font-size:34px;le
         <div><span>ZUBORA TIPS</span><b id="tip" style="font-weight:500"></b></div>
       </div>
       <p class="date" id="date"></p>
+      <div class="trial"><b>お試しは、ここまで🌙</b><span>公式LINEに友だち追加すると、<br>ずぼらみくじがLINEでひけるよ。<br>1月の新月・満月ジャーナリングシートの<br>プレゼントもあるよ🎁</span></div>
       <div class="acts">
-        <button class="btn lt" id="again" type="button">もう1回ひく 🌙</button>
-        <a class="btn" href="../join/">ずぼら部をのぞいてみる</a>
+        <a class="btn line" href="https://lin.ee/668ryLr" target="_blank" rel="noopener">公式LINEでひく 🔮</a>
+        <a class="btn lt" href="../">ずぼら部をのぞいてみる</a>
       </div>
     </section>
   </div>
@@ -152,7 +154,7 @@ function draw(){
   $("item").textContent=pick(ITEM);$("tip").textContent=pick(TIP);
   $("date").textContent=d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate();
   const wait=matchMedia("(prefers-reduced-motion: reduce)").matches?100:1500;
-  setTimeout(()=>{app.classList.remove("spin");sparkle();app.classList.add("show");$("again").focus({preventScroll:true})},wait);
+  setTimeout(()=>{app.classList.remove("spin");sparkle();app.classList.add("show");document.querySelector(".acts .btn").focus({preventScroll:true})},wait);
 }
 function sparkle(){
   document.querySelectorAll(".pop").forEach(e=>e.remove());
@@ -162,7 +164,11 @@ function sparkle(){
     s.innerHTML=k%2?'<svg viewBox="0 0 100 100"><path d="M50 6 Q54 44 94 50 Q54 56 50 94 Q46 56 6 50 Q46 44 50 6Z" fill="#CFE1EA" stroke="#7FA6BA" stroke-width="5"/></svg>':'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="#E7D9BE"/></svg>';
     st.appendChild(s)}
 }
-$("moon").onclick=draw;$("go").onclick=draw;$("again").onclick=draw;
+const KEY="zbmikuji_trial";
+function once(){if(sessionStorage.getItem(KEY)&&!app.classList.contains("show")){restore();return}draw();sessionStorage.setItem(KEY,"1")}
+function restore(){const d=JSON.parse(sessionStorage.getItem(KEY+"_r")||"null");if(!d){draw();return}["rank","msg","sub","item","tip","date","rkEn"].forEach(k=>$(k).textContent=d[k]);app.classList.remove("idle");app.classList.add("show")}
+const _draw=draw;draw=function(){if(app.classList.contains("show"))return;_draw();setTimeout(()=>{const d={};["rank","msg","sub","item","tip","date","rkEn"].forEach(k=>d[k]=$(k).textContent);sessionStorage.setItem(KEY+"_r",JSON.stringify(d))},50)};
+$("moon").onclick=once;$("go").onclick=once;
 </script>
 </body>
 </html>
