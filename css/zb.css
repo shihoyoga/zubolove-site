@@ -127,6 +127,10 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.z24 .zv{margin-top:18px;padding-top:16px;border-top:1.5px dashed #CFC2AE;text-align:left}
+.z24 .zvl{text-align:center;font-family:'Josefin Sans';letter-spacing:.22em;font-size:10.5px;color:var(--blue3);margin-bottom:8px}
+.z24 .zq{font-family:'Kiwi Maru';font-size:13.5px;line-height:1.95;background:#fff;border-radius:16px;padding:10px 14px;margin-top:8px}
+.z24 .zw{text-align:right;font-size:11.5px;color:var(--mut);margin-top:8px}
 .z24{margin:26px auto 0;max-width:420px;text-align:center;background:var(--paper);border-radius:28px 22px 30px 20px / 22px 30px 20px 28px;padding:22px 18px 20px;box-shadow:0 6px 18px rgba(72,70,62,.08);outline:1.5px dashed rgba(127,166,184,.55);outline-offset:-9px}
 .z24 .zt{font-family:'Josefin Sans';letter-spacing:.24em;font-size:11px;color:var(--blue3)}
 .z24 .zn{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:4px}.z24 .zn b{font-family:'Josefin Sans';font-weight:300;font-size:64px;line-height:1;color:var(--ink)}.z24 .zn small{font-family:'Kanata','Kiwi Maru';font-size:17px}
