@@ -127,6 +127,11 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.xmas{padding:26px 22px 6px}.xmas .xin{position:relative;max-width:520px;margin:0 auto;background:#FFFDF8;border:2px solid #4A3B30;border-radius:28px 22px 30px 20px / 22px 30px 20px 28px;box-shadow:4px 5px 0 #4A3B30;padding:22px 20px 20px}
+.xmas .xt{position:absolute;left:18px;top:-15px;rotate:-2.5deg;background:#A9C3CF;color:#2F3A41;border-radius:4px;padding:5px 14px;font-family:'Kanata','Kiwi Maru';font-size:13.5px;letter-spacing:.08em}.xmas .xt .en{font-family:'Josefin Sans';font-size:10.5px;letter-spacing:.2em;margin-right:8px;color:#3E4A52}
+.xmas h3{font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:17px;line-height:1.6;margin:8px 0 8px}.xmas p{font-size:13.5px;line-height:1.85;margin:0}
+.xmas ul{list-style:none;padding:0;margin:10px 0 14px;font-size:13.5px;line-height:1.8}.xmas li::before{content:'✦';color:#7FA6BA;margin-right:6px}
+.xmas .xb{display:inline-block;font-family:'Kanata','Kiwi Maru';font-size:14.5px;color:#4A3B30;text-decoration:none;border-bottom:1.5px solid #4A3B30;padding-bottom:2px}
 .dict.svd{margin-top:46px;padding:30px 22px 20px}.ytag{position:absolute;left:18px;top:-15px;display:inline-flex;align-items:center;gap:8px;background:#A9C3CF;color:#3E4A52;padding:6px 14px 6px;border-radius:4px;rotate:-2.5deg;font-family:'Josefin Sans',sans-serif;font-size:10.5px;letter-spacing:.18em;box-shadow:0 2px 0 rgba(0,0,0,.05)}.ytag b{font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:13.5px;letter-spacing:.1em;color:#2F3A41}.dict.svd .dh b{font-size:26px}.dict.svd .dk{font-family:'Josefin Sans',sans-serif;letter-spacing:.08em}.dict.svd .dg{line-height:1.75;font-size:13px}.dict.svd .dl{margin-top:10px}.dict.svd .dl li{font-size:14.5px}.dict.svd .de{padding-right:76px}.dict.svd .dwm{width:80px;bottom:-10px}
 .scr .rmenu{display:block;width:100%;border-top:1.2px solid #4A3B30}.scr .kb{margin-bottom:8px}
 .nara .mo-list.nl{text-align:left;margin:12px 0 10px!important}
