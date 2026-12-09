@@ -127,6 +127,7 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.usal{display:inline-block;margin-top:14px;font-family:'Kanata','Kiwi Maru';font-size:14.5px;color:#4A3B30;text-decoration:none;border-bottom:1.5px solid #7FA6BA;padding-bottom:2px}
 .xmas{padding:26px 22px 6px}.xmas .xin{position:relative;max-width:520px;margin:0 auto;background:#FFFDF8;border:2px solid #2F5240;border-radius:28px 22px 30px 20px / 22px 30px 20px 28px;box-shadow:4px 5px 0 #A93430;padding:22px 20px 20px}
 .xmas .xt{position:absolute;left:18px;top:-15px;rotate:-2.5deg;background:#A93430;color:#fff;border-radius:4px;padding:5px 14px;font-family:'Kanata','Kiwi Maru';font-size:13.5px;letter-spacing:.08em}.xmas .xt .en{font-family:'Josefin Sans';font-size:10.5px;letter-spacing:.2em;margin-right:8px;color:#F3D9A0}
 .xmas h3{font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:17px;line-height:1.6;margin:8px 0 8px;color:#2F5240}.xmas p{font-size:13.5px;line-height:1.85;margin:0}
