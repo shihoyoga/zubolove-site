@@ -59,6 +59,14 @@ h1{font-family:'Kanata','Kiwi Maru',sans-serif;font-weight:400;font-size:34px;le
 .show .pop{animation:pop 1s ease-out forwards}
 @keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.idle .moon svg,.spin .moon svg,.show .pop{animation:none}.card{transition:opacity .2s}}
+.tmoon{display:flex;align-items:center;gap:14px;text-align:left;margin:-6px 0 20px;padding:12px 14px;border-radius:22px 18px 24px 16px;background:#F3F7F9;border:1.5px dashed #A9C3CF}
+.tmoon svg{flex:none;width:58px;height:58px}
+.tmoon .tl{font-family:"Josefin Sans",sans-serif;font-size:10.5px;letter-spacing:.22em;color:#7FA3B5}
+.tmoon b{display:block;font-family:"Kanata","Kiwi Maru",sans-serif;font-weight:400;font-size:17px;letter-spacing:.06em;color:#4A3B30;margin:2px 0 3px}
+.tmoon b small{font-family:"Josefin Sans",sans-serif;font-size:11px;letter-spacing:.1em;color:#8A7A6C;margin-left:8px}
+.tmoon p{margin:0;font-size:13px;line-height:1.75;color:#4A3B30}
+.tmoon.sp svg circle:last-child{stroke:#CFC2B2}.tmoon.sp{background:#4A3B30;border:0;color:#F6F1E8}.tmoon.sp b,.tmoon.sp p{color:#F6F1E8}.tmoon.sp .tl{color:#A9C3CF}.tmoon.sp b small{color:#CFC2B2}
+.tmoon .ex{display:inline-block;margin-top:6px;font-size:12px;background:#A9C3CF;color:#2F3A41;border-radius:999px;padding:2px 12px}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body>
@@ -86,6 +94,7 @@ h1{font-family:'Kanata','Kiwi Maru',sans-serif;font-weight:400;font-size:34px;le
     </div>
 
     <section class="card" id="card" aria-live="polite">
+      <div class="tmoon" id="tmoon"></div>
       <span class="rk-en" id="rkEn">today's fortune</span>
       <span class="rank" id="rank"></span>
       <p class="msg" id="msg"></p>
@@ -141,6 +150,26 @@ const MSG=[
 ];
 const ITEM=["お白湯","ふわふわの靴下","チャイ","お気に入りのマグカップ","はちみつ","ノートとペン","みかん","ブランケット","アロマ","おにぎり","ハーブティー","季節のくだもの","月の写真","まあるいクッション","ゆるい部屋着"];
 const TIP=["家事は「6割できたら上出来」","晩ごはんは、ワンプレートで","返信は、明日でも大丈夫","やることリストは3つまで","スマホは寝る30分前におやすみ","迷ったら、ラクなほうを選ぶ","「できたこと」を数えて寝る","朝いちばんに、白湯を一杯","5分だけ片づけたら、もう休憩","人に頼るのも、立派なスキル"];
+
+// --- today's moon (Meeus ch.49) ---
+function phaseJDE(k){const T=k/1236.85,D=Math.PI/180;let J=2451550.09766+29.530588861*k+0.00015437*T*T-0.00000015*T*T*T+0.00000000073*T*T*T*T;const E=1-0.002516*T-0.0000074*T*T;
+const M=(2.5534+29.1053567*k-0.0000014*T*T)*D,Mp=(201.5643+385.81693528*k+0.0107582*T*T)*D,F=(160.7108+390.67050284*k-0.0016118*T*T)*D,O=(124.7746-1.56375588*k+0.0020672*T*T)*D;
+const full=Math.abs(k%1)>0.25;const c=[full?-0.40614:-0.40720,(full?0.17302:0.17241)*E,full?0.01614:0.01608,full?0.01043:0.01039,(full?0.00734:0.00739)*E,(full?-0.00515:-0.00514)*E,(full?0.00209:0.00208)*E*E,-0.00111,-0.00057,0.00056*E,-0.00042,0.00042*E,0.00038*E,-0.00024*E,-0.00017];
+const a=[Mp,M,2*Mp,2*F,Mp-M,Mp+M,2*M,Mp-2*F,Mp+2*F,2*Mp+M,3*Mp,M+2*F,M-2*F,2*Mp-M,O];for(let i=0;i<15;i++)J+=c[i]*Math.sin(a[i]);return J}
+const jstDay=J=>new Date((J-2440587.5)*86400000-69000+32400000).toISOString().slice(0,10);
+const nowJ=Date.now()/86400000+2440587.5,todayJ=new Date(Date.now()+32400000).toISOString().slice(0,10);
+let k=Math.floor((nowJ-2451550.09766)/29.530588861)+1;while(phaseJDE(k)>nowJ)k--;
+const lastNew=phaseJDE(k),age=nowJ-lastNew,P=29.530588861;
+const isNew=jstDay(phaseJDE(k))===todayJ||jstDay(phaseJDE(k+1))===todayJ,isFull=jstDay(phaseJDE(k+0.5))===todayJ||jstDay(phaseJDE(k-0.5))===todayJ;
+const PH=[[1.5,"有明の月","しずかに休む月。今夜は早めに、おふとんへ🌙"],[6.4,"三日月","芽を出しはじめる月。小さな一歩を、ひとつだけ。"],[8.9,"上弦の月","半分まで満ちた月。がんばりすぎてたら、ひと休み。"],[13.8,"満ちていく月","ふくらんでいく月。今あるものを、じっくり味わおう。"],[15.8,"まんまるの月","まんまるに近い月。今夜は少し、空を見上げてみて。"],[21.1,"欠けていく月","ゆるめていく月。予定をひとつ減らしても大丈夫。"],[23.6,"下弦の月","手放しの月。いらないものを、ひとつ手放そう。"],[99,"有明の月","しずかに休む月。今夜は早めに、おふとんへ🌙"]];
+let ph=PH.find(p=>age<p[0]);
+var SP=isNew?{rank:"新月吉",name:"新月",msg:"はじまりの日。新しく何かを足すより、まず「わたしは、どうしたい？」を聴いてみよう。",ex:"新月のジャーナリングシートで、願いを書いてみよう📝"}:isFull?{rank:"満月吉",name:"満月",msg:"満ちる日。ここまでのわたしに「ありがとう」を。手放したいものも、そっと書き出してみよう。",ex:"満月のジャーナリングシートで、ふり返りの時間を📝"}:null;
+function moonSVG(age){const t=2*Math.PI*age/P,r=40,rx=Math.abs(Math.cos(t))*r,wax=age<P/2,ill=(1-Math.cos(t))/2;
+ const sw=ill<.5?0:1;const lit=`M50 10 A40 40 0 0 1 50 90 A${rx.toFixed(2)} 40 0 0 ${sw} 50 10Z`;
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#5B4A3D"/>${ill>.02?`<path d="${lit}" fill="#FFF6E4" ${wax?'':'transform="translate(100 0) scale(-1 1)"'}/>`:''}<circle cx="50" cy="50" r="40" fill="none" stroke="#4A3B30" stroke-width="2.4"/></svg>`}
+(()=>{const el=document.getElementById("tmoon");const nm=SP?SP.name:ph[1];
+ el.className="tmoon"+(SP?" sp":"");
+ el.innerHTML=moonSVG(SP?(isNew?0:P/2):age)+`<div><span class="tl">${SP?"SPECIAL MOON DAY":"TODAY'S MOON"}</span><b>${SP?"今日は"+nm+(isNew?"🌑":"🌕"):"今日は、"+nm}<small>月齢 ${(isNew?0:isFull?Math.round(age*10)/10:Math.round(age*10)/10).toFixed(1)}</small></b><p>${SP?SP.msg:ph[2]}</p>${SP?`<span class="ex">${SP.ex}</span>`:""}</div>`})();
 const $=id=>document.getElementById(id),app=$("app");
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let last=-1;
@@ -148,7 +177,7 @@ function draw(){
   if(app.classList.contains("spin"))return;
   app.classList.remove("show","idle");void app.offsetWidth;app.classList.add("spin");
   let i;do{i=Math.floor(Math.random()*MSG.length)}while(i===last&&MSG.length>1);last=i;
-  const r=pick(RANK),d=new Date();
+  const r=SP?RANK.find(x=>x[0]===SP.rank):pick(RANK.slice(0,5)),d=new Date();
   $("rank").textContent=r[0];$("rkEn").textContent="today's fortune ─ "+r[1];
   $("msg").textContent=MSG[i][0];$("sub").textContent=MSG[i][1];
   $("item").textContent=pick(ITEM);$("tip").textContent=pick(TIP);
