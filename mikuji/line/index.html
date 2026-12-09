@@ -195,7 +195,7 @@ function sparkle(){
 }
 const _t=new Date(),KEY="zbmikuji_line_"+_t.getFullYear()+"-"+(_t.getMonth()+1)+"-"+_t.getDate();
 function once(){if(localStorage.getItem(KEY)&&!app.classList.contains("show")){restore();return}draw();localStorage.setItem(KEY,"1")}
-function restore(){const d=JSON.parse(localStorage.getItem(KEY+"_r")||"null");if(!d){draw();return}["rank","msg","sub","item","tip","date","rkEn"].forEach(k=>$(k).textContent=d[k]);app.classList.remove("idle");app.classList.add("show")}
+function restore(){const d=JSON.parse(localStorage.getItem(KEY+"_r")||"null");if(!d||(SP&&d.rank!==SP.rank)||(!SP&&/満月吉|新月吉/.test(d.rank))){localStorage.removeItem(KEY+"_r");draw();return}["rank","msg","sub","item","tip","date","rkEn"].forEach(k=>$(k).textContent=d[k]);app.classList.remove("idle");app.classList.add("show")}
 const _draw=draw;draw=function(){if(app.classList.contains("show"))return;_draw();setTimeout(()=>{const d={};["rank","msg","sub","item","tip","date","rkEn"].forEach(k=>d[k]=$(k).textContent);localStorage.setItem(KEY+"_r",JSON.stringify(d))},50)};
 $("moon").onclick=once;$("go").onclick=once;
 </script>
