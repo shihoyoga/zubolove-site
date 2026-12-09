@@ -127,6 +127,11 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.why .wst{margin:18px 0 4px;background:#E2EBEF;border-radius:20px 24px 18px 26px;padding:16px 18px 14px}
+.why .wst b{display:block;font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:16px;margin-bottom:8px}
+.why .wst ul{list-style:none;padding:0;margin:0}.why .wst li{display:flex;align-items:baseline;gap:12px;font-size:14.5px;line-height:2;border-bottom:1px dashed rgba(74,59,48,.25)}.why .wst li:last-child{border:0}
+.why .wst i{font-style:normal;font-family:'Josefin Sans';font-size:13px;letter-spacing:.12em;color:#5E8296;min-width:44px}
+.why .wst small{display:block;margin-top:6px;font-size:12.5px;color:#6B5F4F}
 .why{position:relative;margin:34px 0 6px;background:#FFFDF8;border:2px solid #4A3B30;border-radius:28px 22px 30px 20px / 22px 30px 20px 28px;box-shadow:4px 5px 0 #4A3B30;padding:30px 22px 20px;text-align:left}
 .why .wt{position:absolute;left:18px;top:-16px;rotate:-2.5deg;background:#A9C3CF;color:#2F3A41;border-radius:4px;padding:5px 14px;font-family:'Kanata','Kiwi Maru';font-size:14px;letter-spacing:.08em}.why .wt .en{font-family:'Josefin Sans';font-size:10.5px;letter-spacing:.2em;margin-right:8px;color:#3E4A52}
 .why p{margin:0;font-size:14.5px;line-height:2}
