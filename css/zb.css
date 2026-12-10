@@ -127,6 +127,9 @@ details>div{padding:0 2px 20px;font-size:14.5px;line-height:2}
 @keyframes sway{50%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
+.ulk{margin:30px auto 0;max-width:560px;padding:0 20px;text-align:center}.ulk-h{font-family:'Kanata','Kiwi Maru';font-size:17px;letter-spacing:.06em;margin-bottom:14px}.ulk-h .en{display:block;font-family:'Josefin Sans';font-size:11px;letter-spacing:.3em;color:#7FA6BA;margin-bottom:4px}
+.ulk-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ulk-g a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px 16px;background:#FFFDF8;border:2px solid #4A3B30;border-radius:24px 18px 26px 16px/18px 26px 16px 24px;box-shadow:3px 4px 0 #4A3B30;color:#4A3B30;text-decoration:none;transition:transform .15s}.ulk-g a:hover{transform:translate(1px,1px)}
+.ulk-g svg{width:42px;height:42px}.ulk-g b{font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:16px}.ulk-g small{font-size:11.5px;color:#6B5F4F}
 .why .wst{margin:18px 0 4px;background:#E2EBEF;border-radius:20px 24px 18px 26px;padding:16px 18px 14px}
 .why .wst b{display:block;font-family:'Kanata','Kiwi Maru';font-weight:400;font-size:16px;margin-bottom:8px}
 .why .wst ul{list-style:none;padding:0;margin:0}.why .wst li{display:flex;align-items:baseline;gap:12px;font-size:14.5px;line-height:2;border-bottom:1px dashed rgba(74,59,48,.25)}.why .wst li:last-child{border:0}
